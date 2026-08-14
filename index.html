@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Pretty Girl 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 50%, #fde2e4 100%);
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Lebegő virág/szív háttérelemek */
+    .floating-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 10s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) rotate(0deg) scale(0.8);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Fő kártya doboz */
+    .card-container {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      max-width: 480px;
+      min-height: 380px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 40px 30px;
+      box-shadow: 0 15px 35px rgba(220, 150, 180, 0.25),
+                  0 0 0 6px rgba(255, 255, 255, 0.6);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 2px dashed #f4a5ae;
+    }
+
+    .flower-corner {
+      position: absolute;
+      font-size: 26px;
+    }
+    .top-left { top: 12px; left: 12px; }
+    .top-right { top: 12px; right: 12px; }
+    .bottom-left { bottom: 12px; left: 12px; }
+    .bottom-right { bottom: 12px; right: 12px; }
+
+    /* Lépések / Állapotok */
+    .step {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    .step.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 3.2rem;
+      color: #9d4edd;
+      text-shadow: 1px 2px 0 rgba(255, 255, 255, 0.8);
+      margin-bottom: 25px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 2.8rem;
+      color: #c77dff;
+      margin-bottom: 30px;
+    }
+
+    p.final-message {
+      font-family: 'Caveat', cursive;
+      font-size: 2.6rem;
+      color: #7b2cbf;
+      line-height: 1.4;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      width: 100%;
+      min-height: 110px;
+    }
+
+    button {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 26px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(157, 78, 221, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(157, 78, 221, 0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #ff758c, #ff7eb3);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(45deg, #a18cd1, #fbc2eb);
+      color: white;
+    }
+
+    .btn-evasive {
+      background: #f8f9fa;
+      color: #888;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      transition: left 0.15s ease, top 0.15s ease;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lebegő szirmok a háttérben -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <div class="card-container">
+    <div class="flower-corner top-left">🌸</div>
+    <div class="flower-corner top-right">🌺</div>
+    <div class="flower-corner bottom-left">🌷</div>
+    <div class="flower-corner bottom-right">🌸</div>
+
+    <!-- 1. Oldal -->
+    <div class="step active" id="step1">
+      <h1>Hi pretty ✨</h1>
+      <button class="btn-primary" onclick="goToStep(2)">Next &rarr;</button>
+    </div>
+
+    <!-- 2. Oldal -->
+    <div class="step" id="step2">
+      <h1>I love you 💕</h1>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="goToStep(3)">I love you too</button>
+        <button class="btn-evasive" id="evasiveBtn1">I dont</button>
+      </div>
+    </div>
+
+    <!-- 3. Oldal -->
+    <div class="step" id="step3">
+      <h2>I love you more 💖</h2>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="goToStep(4)">Okay, you love me more</button>
+        <button class="btn-evasive" id="evasiveBtn2">No, i love you more</button>
+      </div>
+    </div>
+
+    <!-- 4. Oldal (Befejezés) -->
+    <div class="step" id="step4">
+      <p class="final-message">
+        Good choice, have a beautiful day my love! &lt;3 💐✨
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Oldalak közötti navigáció
+    function goToStep(stepNumber) {
+      document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+      const nextStep = document.getElementById(`step${stepNumber}`);
+      if (nextStep) {
+        nextStep.classList.add('active');
+      }
+    }
+
+    // Elugró gombok logikája
+    function makeEvasive(btn) {
+      function moveButton() {
+        const container = document.querySelector('.card-container');
+        const containerRect = container.getBoundingClientRect();
+        
+        // Határok a kártyán belül
+        const maxOffset = 130;
+        const randomX = (Math.random() - 0.5) * (maxOffset * 2);
+        const randomY = (Math.random() - 0.5) * (maxOffset * 1.5);
+
+        btn.style.position = 'absolute';
+        btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+      }
+
+      // Egér ráhúzás és érintés események
+      btn.addEventListener('mouseenter', moveButton);
+      btn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        moveButton();
+      });
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        moveButton();
+      });
+    }
+
+    makeEvasive(document.getElementById('evasiveBtn1'));
+    makeEvasive(document.getElementById('evasiveBtn2'));
+
+    // Háttérben felszálló szívek és virágok generálása
+    const icons = ['🌸', '✨', '💖', '🌷', '🌺', '💕'];
+    const bgContainer = document.getElementById('floatingBg');
+
+    for (let i = 0; i < 18; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.textContent = icons[Math.floor(Math.random() * icons.length)];
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.animationDelay = `${Math.random() * 8}s`;
+      petal.style.animationDuration = `${7 + Math.random() * 6}s`;
+      bgContainer.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
